@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Guia de Apresentação: Space Invaders</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+        }
+        ul {
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .highlight {
+            background-color: #f1c40f;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .lembrete {
+            background-color: #ecf0f1;
+            border-left: 4px solid #e74c3c;
+            padding: 10px 15px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        code {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+            color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Guia de Apresentação: Space Invaders – Algorithmic Defense</h1>
+    <p>Este guia foi criado especialmente para você estudar e consultar antes e durante a apresentação do projeto. Ele responde de forma direta, clara e fácil de lembrar aos principais pontos que o professor pode questionar.</p>
+
+    <h2>1. Estrutura da Matriz (O Campo de Batalha)</h2>
+    <p><strong>Como funciona:</strong></p>
+    <p>O campo de batalha é representado por uma matriz bidimensional de inteiros (<code>int[][] matriz</code>) na classe <code>CampoBatalha.java</code>.</p>
+    <ul>
+        <li><strong>Linhas:</strong> Representam as rotas horizontais (onde a nave se move).</li>
+        <li><strong>Colunas:</strong> Representam a profundidade do espaço (a distância até a base).</li>
+        <li><strong>Valores:</strong> O valor <code>0</code> significa que a célula está <strong>vazia</strong>. Um valor <code>&gt; 0</code> indica que há um <strong>invasor</strong>, e o número representa a sua <strong>energia/vida</strong> (entre 10 e 99).</li>
+    </ul>
+    <div class="lembrete">
+        <strong>Para lembrar na hora:</strong> "Professor, o campo é um <code>int[][]</code>. O <code>0</code> é espaço vazio e números maiores que zero são os inimigos com suas respectivas vidas."
+    </div>
+
+    <h2>2. Movimentação da Nave</h2>
+    <p><strong>Como funciona:</strong></p>
+    <p>A nave (classe <code>Nave.java</code>) possui apenas uma coordenada principal: a <code>linha</code> (rota atual), já que ela fica fixa na base (coluna 0).</p>
+    <ul>
+        <li>A classe <code>Nave</code> possui os métodos <code>subirLinha()</code> e <code>descerLinha()</code> que alteram o índice respeitando os limites da matriz.</li>
+        <li>Na classe <code>JanelaJogo.java</code>, o <strong>teclado é mapeado</strong> para chamar esses métodos no controlador <code>Jogo</code>, que então atualiza a interface.</li>
+    </ul>
+    <div class="lembrete">
+        <strong>Para lembrar na hora:</strong> "A nave só altera o seu índice de linha (movimento vertical no grid horizontal). O teclado aciona eventos na <code>JanelaJogo</code>, que manda o objeto <code>Nave</code> alterar sua linha."
+    </div>
+
+    <h2>3. Lógica de Surgimento de Invasores</h2>
+    <p><strong>Como funciona:</strong></p>
+    <p>Tudo acontece na classe <code>CampoBatalha.java</code>, no método <code>gerarInvasores()</code>.</p>
+    <ul>
+        <li>A cada rodada, o jogo sorteia aleatoriamente de <strong>1 a 3 invasores</strong> para aparecer.</li>
+        <li>Para cada invasor, sorteia uma linha aleatória e procura a <strong>última coluna livre</strong> (da direita para a esquerda). O inimigo surge lá com uma energia de 10 a 99.</li>
+        <li><strong>Avanço:</strong> No método <code>avancarInvasores()</code>, toda a matriz é deslocada uma coluna para a esquerda. Se algum invasor chegar na coluna 0, a base é atingida.</li>
+    </ul>
+    <div class="lembrete">
+        <strong>Para lembrar na hora:</strong> "A cada turno sorteio de 1 a 3 inimigos e coloco no final da matriz. O avanço é um simples <em>shift</em> de colunas na matriz para a esquerda."
+    </div>
+
+    <h2>4. Implementação dos Algoritmos de Ordenação (Os Módulos)</h2>
+    <p><strong>Como funciona:</strong></p>
+    <p>Estão todos na classe <code>Ordenadores.java</code>. Quando um módulo é ativado:</p>
+    <ol>
+        <li>O jogo pega uma cópia da linha atual da matriz (a rota onde a nave está).</li>
+        <li>O array de inteiros (as vidas dos inimigos) é passado para um dos 6 métodos de ordenação construídos <strong>manualmente</strong>.</li>
+        <li>O algoritmo ordena os valores de forma crescente (inimigos mais fracos vêm para frente).</li>
+        <li>O array ordenado é devolvido e sobrescreve a linha na matriz.</li>
+    </ol>
+    <div class="lembrete">
+        <strong>Para lembrar na hora:</strong> "Nenhum <code>Arrays.sort()</code> foi usado. Eu copio a linha atual para um array 1D, ordeno usando a lógica manual de um dos 6 algoritmos clássicos, e devolvo ordenado para a matriz."
+    </div>
+
+    <h2>5. Funcionamento da Recursão</h2>
+    <p><strong>Como funciona:</strong></p>
+    <p>A recursão é usada em dois lugares em <code>CampoBatalha.java</code>:</p>
+    <ul>
+        <li><strong>Encontrar Alvo (<code>encontrarInvasorMaisFrente</code>):</strong> Chama a si mesmo avançando a coluna (<code>coluna + 1</code>) até encontrar um valor <code>&gt; 0</code> (Achou!) ou chegar no fim do array.</li>
+        <li><strong>Contar Inimigos (<code>contarInvasoresRecursivo</code>):</strong> Percorre a matriz chamando a si mesmo para a próxima coluna ou linha, somando 1 quando encontra um inimigo.</li>
+    </ul>
+    <div class="lembrete">
+        <strong>Para lembrar na hora:</strong> "A recursão tem o caso base e o passo recursivo. Usei para achar o primeiro inimigo de uma rota para tomar o tiro, e para somar todos os inimigos navegando célula a célula."
+    </div>
+
+    <h2>6. Geração das Estatísticas</h2>
+    <p><strong>Como funciona:</strong></p>
+    <p>Criamos a classe <code>EstatisticaAlgoritmo.java</code> que guarda <code>comparações</code>, <code>trocas</code> e <code>tempo</code>.</p>
+    <ul>
+        <li>Dentro de cada algoritmo em <code>Ordenadores.java</code>, há variáveis de contador. Toda vez que um <code>if</code> compara elementos, ou mudam de lugar, os contadores sobem. Usamos <code>System.nanoTime()</code> para medir o tempo.</li>
+    </ul>
+    <div class="lembrete">
+        <strong>Para lembrar na hora:</strong> "As estatísticas são coletadas injetando contadores nos <em>loops/recursões</em> de cada algoritmo. Meço o tempo subtraindo o <code>System.nanoTime()</code> final pelo inicial."
+    </div>
+
+    <h2>7. Organização Geral do Código (Arquitetura)</h2>
+    <p><strong>Como funciona:</strong></p>
+    <p>O projeto foi organizado no modelo MVC (Model View Controller):</p>
+    <ul>
+        <li><strong>Lógica (Modelos e Controles):</strong> <code>Jogo</code>, <code>Nave</code>, <code>CampoBatalha</code>, etc. Só têm arrays e contas, nada visual.</li>
+        <li><strong>Visual (Visões):</strong> <code>JanelaJogo</code>, <code>PainelCampo</code>, etc. Usam Java Swing para desenhar lendo a matriz da lógica.</li>
+        <li><strong>Execução (Main):</strong> Inicia a janela na thread certa (<code>SwingUtilities.invokeLater</code>).</li>
+    </ul>
+    <div class="lembrete">
+        <strong>Para lembrar na hora:</strong> "A matriz matemática fica separada da parte de desenhar na tela. Isso facilita achar bugs e deixa o código limpo (Orientação a Objetos)."
+    </div>
+
+</body>
+</html>

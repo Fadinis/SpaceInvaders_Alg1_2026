@@ -1,0 +1,11 @@
+#Space Invaders \u2013 Progressao do Jogador
+#Thu Jun 04 23:41:14 BRT 2026
+hab.PERFURADOR_PASSIVO=false
+hab.TIRO_REFORCADO=false
+hab.COMANDO_SUPREMO=false
+hab.ARTILHEIRO=false
+hab.RADAR=false
+hab.CACADOR=false
+xp=40
+hab.ESCUDO_INICIAL=false
+hab.ESCUDO_DUPLO=false
